@@ -7,9 +7,13 @@ import Banner from "../components/Banner";
 const Home = () => {
     return (
         <div className="flex flex-col min-h-screen">
-            {/* Navbar */}
-            <Navbar />
-            <Banner />
+            <div>
+                {/* Navbar */}
+                <Navbar />
+
+                {/* banner section */}
+                <Banner />
+            </div>
 
             {/* Main Content (Outlet) */}
             <main className="flex-grow">
