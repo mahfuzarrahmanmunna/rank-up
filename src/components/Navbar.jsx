@@ -1,17 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            if (window.scrollY > 50) {
+                setScrolled(true);
+            } else {
+                setScrolled(false);
+            }
+        };
+
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     return (
-        <header className="bg-white shadow-md sticky top-0 z-50">
-            <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+        <header className={`fixed w-full top-0 z-50 transition-all duration-300 
+            ${scrolled ? "bg-white shadow-md" : "bg-transparent"}`}>
+            <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-4">
                 {/* Logo */}
-                <h1 className="text-2xl font-bold text-blue-600">RankUp ⚡</h1>
+                <h1 className={`text-2xl font-bold ${scrolled ? "text-blue-600" : "text-white"}`}>
+                    RankUp ⚡
+                </h1>
 
                 {/* Desktop Nav */}
-                <nav className="hidden md:flex gap-6 text-gray-700 font-medium">
+                <nav className={`hidden md:flex gap-6 font-medium transition-colors 
+                    ${scrolled ? "text-gray-700" : "text-white"}`}>
                     <a href="#" className="hover:text-blue-600">Home</a>
                     <a href="#leaderboard" className="hover:text-blue-600">Leaderboard</a>
                     <a href="#add-user" className="hover:text-blue-600">Add User</a>
@@ -20,7 +38,8 @@ const Navbar = () => {
                 {/* Mobile Button */}
                 <button
                     onClick={() => setIsOpen(!isOpen)}
-                    className="md:hidden text-gray-700 focus:outline-none"
+                    className={`md:hidden focus:outline-none 
+                        ${scrolled ? "text-gray-700" : "text-white"}`}
                 >
                     {isOpen ? <X size={28} /> : <Menu size={28} />}
                 </button>
@@ -38,6 +57,6 @@ const Navbar = () => {
             )}
         </header>
     );
-}
+};
 
-export default Navbar
+export default Navbar;
