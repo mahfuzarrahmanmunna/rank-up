@@ -36,16 +36,6 @@ const Navbar = () => {
                     </nav>
                 </div>
             )}
-
-            {/* Banner */}
-            <div className="bg-blue-50 py-16 text-center">
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-                    Claim Points & Climb the Leaderboard 🏆
-                </h2>
-                <p className="text-gray-600 text-lg max-w-xl mx-auto">
-                    Select your name, claim random points, and see your ranking update in real-time.
-                </p>
-            </div>
         </header>
     );
 }
